@@ -467,12 +467,12 @@ const VI={"play": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=
   if(e.key==="ArrowRight"){next();wake()}else if(e.key==="ArrowLeft"){prev();wake()}else if(e.key===" "){e.preventDefault();setPlay(!playing);wake()}else if(e.key==="l"||e.key==="L")$("vLike").click();else return;e.stopImmediatePropagation()},true);
 })();
 (function(){
- const A=$("vAudio"),V=$("viewer");let on=true,resume=false;
+ const A=$("vAudio"),V=$("viewer");let on=true,resume=false,vft=0;
  function ui(){$("vMute").innerHTML=on?VI.on:VI.off;$("vMute").setAttribute("aria-label",on?"Music on":"Music off")}
- function start(){window.__vOpen=true;on=(typeof soundOn==="undefined")?true:soundOn!==false;resume=on||(typeof soundOn!=="undefined"&&soundOn);
+ function start(){if(vft){clearInterval(vft);vft=0}A.volume=1;window.__vOpen=true;on=(typeof soundOn==="undefined")?true:soundOn!==false;resume=false;try{resume=!$("bgm").paused}catch(e){}
   try{$("bgm").pause()}catch(e){}try{stopSynthScore()}catch(e){}try{stopEpisodeMusic()}catch(e){}
   A.currentTime=0;ui();if(on){const p=A.play();p&&p.catch&&p.catch(()=>{})}}
- function stop(){A.pause();window.__vOpen=false;if(resume&&typeof soundOn!=="undefined"&&soundOn){try{startScore()}catch(e){}}resume=false}
+ function stop(){window.__vOpen=false;resume=false;let n=24;clearInterval(vft);vft=setInterval(()=>{n--;A.volume=Math.max(0,n/24);if(n<=0){clearInterval(vft);vft=0;A.pause();A.volume=1}},50)}
  $("vMute").onclick=()=>{on=!on;ui();if(on){const p=A.play();p&&p.catch&&p.catch(()=>{})}else A.pause()};
  new MutationObserver(()=>{if(V.classList.contains("show")){if(!V._m){V._m=1;start()}}else if(V._m){V._m=0;stop()}}).observe(V,{attributes:true,attributeFilter:["class"]});
 })();
@@ -624,12 +624,12 @@ $("snoozeBtn").addEventListener("click",()=>{
 })();
 
 (function(){
- const A=$("epSong");let started=false,ready=false,wasActive=false;A.volume=.7;
+ const A=$("epSong");let started=false,ready=false,wasActive=false,ft=0;A.volume=.7;
  A.addEventListener("ended",()=>{A.currentTime=0;const p=A.play();p&&p.catch&&p.catch(()=>{})});
  function begin(){if(!started){started=true;ready=false;const go=()=>{try{A.currentTime=78}catch(e){}ready=true;const p=A.play();p&&p.catch&&p.catch(()=>{})};if(A.readyState>=1)go();else A.addEventListener("loadedmetadata",go,{once:true})}else if(ready){const p=A.play();p&&p.catch&&p.catch(()=>{})}}
  setInterval(()=>{const act=["introScreen","player","rScreen"].some(id=>$(id)&&$(id).classList.contains("show"));
-  if(act){wasActive=true;window.__epOn=true;if(soundOn&&!window.__vOpen){if(A.paused)begin()}else if(!A.paused)A.pause()}
-  else if(wasActive){wasActive=false;window.__epOn=false;A.pause();started=false;ready=false;if(soundOn){try{startScore()}catch(e){}}}
+  if(act){if(ft){clearInterval(ft);ft=0;A.volume=.7}wasActive=true;window.__epOn=true;if(soundOn&&!window.__vOpen){if(A.paused)begin()}else if(!A.paused)A.pause()}
+  else if(wasActive){wasActive=false;window.__epOn=false;started=false;ready=false;/* coming back: let the song fade out, no other music starts */let n=30;ft=setInterval(()=>{n--;A.volume=Math.max(0,.7*n/30);if(n<=0){clearInterval(ft);ft=0;A.pause();A.volume=.7}},50)}
  },200);
 })();
 
