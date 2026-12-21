@@ -539,7 +539,7 @@ function stopEpisodeMusic(){
  if(!epm)return;const{ctx,master,timer}=epm;epm=null;clearInterval(timer);
  try{master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.0001,ctx.currentTime,.2)}catch(e){}
  setTimeout(()=>{try{ctx.close()}catch(e){}},1200)}
-function startEpisodeMusic(i){if(window.__vOpen)return;
+function startEpisodeMusic(i){return; /* episodes are silent */
  stopEpisodeMusic();
  if(EPAUDIO[i]){const a=new Audio(EPAUDIO[i]);a.loop=true;a.volume=.45;window.epAudio=a;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});return}
  const P=EPMUSIC[i];if(!P)return;
