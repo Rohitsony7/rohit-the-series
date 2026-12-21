@@ -84,7 +84,10 @@ main{padding:0 clamp(18px,5vw,72px) 70px}
 .v-live{position:absolute;z-index:5;right:64px;bottom:14px;max-width:min(320px,60%);pointer-events:none}.v-live .lv{background:#000c;border:1px solid #ffffff2e;border-left:3px solid #e50914;border-radius:10px;padding:8px 12px;backdrop-filter:blur(6px);animation:lvIn .45s ease-out}.v-live .lv.out{animation:lvOut .4s ease-in forwards}.v-live b{font-size:.78rem;color:#fff}.v-live p{margin:2px 0 0;font-size:.88rem;color:#e6e6e6;word-break:break-word}.v-live small{display:block;color:#e50914;font-size:.62rem;font-weight:800;letter-spacing:.12em;margin-bottom:2px}@keyframes lvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes lvOut{to{opacity:0;transform:translateY(-8px)}}.viewer:has(.v-comments.show) .v-live{display:none}@media(max-width:620px){.v-live{right:48px;bottom:10px;max-width:68%}}
 .rc-music{margin-top:22px;font-size:.45rem;letter-spacing:.04em;color:#ffffff73;text-align:center}.v-mute{font-size:1.25rem!important}
 .v-ctl button svg{width:28px;height:28px;display:block}.v-ctl .v-play svg{width:32px;height:32px}.v-ctl button{display:inline-flex;align-items:center;justify-content:center}
-.v-bottom{position:relative;z-index:4;padding:34px 20px 18px;background:linear-gradient(0deg,#000f 30%,#000a 70%,transparent);transition:opacity .4s}.viewer.idle .v-bottom,.viewer.idle .v-top,.viewer.idle .v-nav{opacity:0}
+.v-stage{padding:64px 56px 8px}.v-img{border-radius:6px;box-shadow:0 12px 50px #000c}.v-cap{text-align:center}@media(max-width:620px){.v-stage{padding:60px 8px 6px}}
+.v-flash{position:absolute;z-index:4;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:#000a;border:2px solid #fff6;color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0}.v-flash svg{width:38px;height:38px}.v-flash.go{animation:vflash .7s ease-out}@keyframes vflash{0%{opacity:0;transform:scale(.7)}25%{opacity:1}100%{opacity:0;transform:scale(1.25)}}.v-img{cursor:pointer}.v-paused-tag{position:absolute;z-index:4;top:70px;left:50%;transform:translateX(-50%);background:#e50914;color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.14em;padding:4px 10px;border-radius:4px;display:none}.viewer.paused .v-paused-tag{display:block}
+.v-nav{top:calc(50% + 28px)!important;bottom:auto!important;height:72px;margin-top:-36px;width:44px!important;border-radius:8px;background:transparent!important;text-shadow:0 1px 8px #000,0 0 3px #000;font-size:2.4rem;line-height:1}.v-nav:hover{background:transparent!important;transform:scale(1.2)}.v-nav.l{left:10px!important}.v-nav.r{right:10px!important}@media(max-width:620px){.v-nav{width:34px!important;height:60px;margin-top:-30px;font-size:1.8rem}.v-nav.l{left:4px!important}.v-nav.r{right:4px!important}}
+#vLikeLbl{display:none}.v-like{font-size:1.6rem!important}.v-bottom{position:relative;z-index:4;padding:34px 20px 18px;background:linear-gradient(0deg,#000f 30%,#000a 70%,transparent);transition:opacity .4s}.viewer.idle .v-bottom,.viewer.idle .v-top,.viewer.idle .v-nav{opacity:0}
 .v-cap small{display:block;color:#e50914;font-weight:800;letter-spacing:.14em;font-size:.7rem}.v-cap strong{display:block;font-size:1.15rem}.v-cap span{color:#ccc;font-size:.88rem}
 .v-scrub{position:relative;height:18px;margin:12px 0 6px;cursor:pointer}.v-scrub:before{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:3px;background:#ffffff40}.v-fill{position:absolute;left:0;top:7px;height:4px;border-radius:3px;background:#e50914;width:0}.v-knob{position:absolute;top:3px;width:12px;height:12px;border-radius:50%;background:#e50914;margin-left:-6px;left:0}
 .v-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.v-ctl button{border:0;background:#0000;color:#fff;font-size:1.4rem;cursor:pointer;padding:6px 10px;border-radius:6px}.v-ctl button:hover{background:#ffffff22}.v-play{font-size:1.7rem!important}.v-sp{flex:1}
@@ -169,6 +172,7 @@ main{padding:0 clamp(18px,5vw,72px) 70px}
 .fit.food{height:clamp(220px,26vw,300px);flex-basis:clamp(210px,26vw,300px)}
 .exhibit{height:150px;border-radius:6px;margin-bottom:16px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px 12px;text-align:left;background-size:cover;background-position:60% 45%}.exhibit:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,transparent 65%)}.exhibit span{position:relative;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .exhibit{height:auto!important;aspect-ratio:1.6;background-position:45% 50%!important;background-size:cover}
+@media(max-width:620px){.rs-arrow,.gallery-arrow{top:calc(50% - 8px)!important;bottom:auto!important;width:36px!important;height:36px;border-radius:50%!important;transform:translateY(-50%);background:#000000b8!important;border:1px solid #ffffff55;font-size:1.25rem!important;box-shadow:0 2px 10px #0009;padding:0}.rs-arrow:hover,.gallery-arrow:hover{background:#000000b8!important}.rs-arrow.l,.gallery-arrow.left{left:6px!important}.rs-arrow.r,.gallery-arrow.right{right:6px!important}}
 </style>
 </head>
 <body>
@@ -262,7 +266,7 @@ main{padding:0 clamp(18px,5vw,72px) 70px}
  <div class="v-bg" id="vBg"></div>
  <div class="v-top"><div class="v-brand">ROHIT: THE SERIES</div><div><span class="v-count" id="vCount"></span><button class="v-x" id="vClose" type="button">✕&nbsp; Close</button></div></div>
  <div class="v-stage" id="vStage"><button class="v-nav l" id="vPrev" type="button" aria-label="Previous photo">‹</button><img class="v-img" id="vImg" alt=""><button class="v-nav r" id="vNext" type="button" aria-label="Next photo">›</button>
-  <div class="v-live" id="vLive" aria-live="polite"></div><aside class="v-comments" id="vComments"><div class="vc-head"><span id="vcTitle">Comments</span><button id="vcClose" type="button" aria-label="Close comments">✕</button></div><div class="vc-list" id="vcList"></div>
+  <div class="v-flash" id="vFlash"></div><div class="v-paused-tag">PAUSED</div><div class="v-live" id="vLive" aria-live="polite"></div><aside class="v-comments" id="vComments"><div class="vc-head"><span id="vcTitle">Comments</span><button id="vcClose" type="button" aria-label="Close comments">✕</button></div><div class="vc-list" id="vcList"></div>
    <form class="vc-form" id="vcForm"><input id="vcName" maxlength="30" placeholder="Your name (optional)" autocomplete="off"><textarea id="vcText" maxlength="300" placeholder="Write a comment…" required></textarea><button type="submit">Post comment</button></form><div class="vc-note">Likes and comments are saved on this device only.</div></aside></div>
  <div class="v-bottom"><div class="v-cap"><small id="vTag"></small><strong id="vTitle"></strong><span id="vCap"></span></div>
   <div class="v-scrub" id="vScrub"><div class="v-fill" id="vFill"></div><div class="v-knob" id="vKnob"></div></div>
@@ -281,7 +285,7 @@ const episodes=[
 {title:"Life Beyond Work",label:"The little joys",c1:"#24432f",c2:"#8b8b4d",text:"I enjoy travelling, exploring new places, trekking, running and spending time around nature. I'm always happy with good food, a nice coffee or a kulhad chai.\n\nMountains, beaches, long drives and little adventures—there's something special about collecting these experiences and memories."},
 {title:"My Current Chapter",label:"Work · Home · Family",c1:"#34343d",c2:"#77718a",text:"These days, I work remotely, spend time with family and enjoy the everyday rhythm of home. Some days are busy, some are slow—and a good movie at the end of the day, or an evening of cooking together, is always a pretty good plan.\n\nI value being present for the people who matter and finding warmth in simple routines."},
 {title:"Looking for My Person",label:"A genuine connection",c1:"#4a2835",c2:"#a36c70",text:"I value loyalty, trust, commitment, peace and understanding. I'd love a relationship where we can talk openly, laugh over little things, and also sit comfortably in silence.\n\nSomeone emotionally mature, caring and thoughtful—someone who values family, respects the people who matter to me, and has dreams of her own. I want us to support each other's careers, share responsibilities and keep choosing each other through everyday life.\n\nMy parents mean the world to me. I hope my partner will respect them and care for them with the same love she gives her own family. In return, she'll find me giving her parents exactly the same: equal love, equal care and equal respect.\n\nI'm not looking for someone to complete my life, but someone with whom I can build a beautiful one."},
-{title:"Biodata & Contact",label:"Not your boring, traditional biodata \ud83d\ude0e",c1:"#1f2d3d",c2:"#5f7f9a",text:"Full Name: Rohit Soni\nBorn: 1995\nHometown: Rajasthan\nGotra: Lawat\nMother\u2019s Gotra: Bhama\nSub-caste: Maidh Kshatriya Swarnkar\n\nQualification: B.Tech in Computer Science and Engineering\nProfession: Software Development Engineer-3 at Jumio\n\nComplexion: Fair\nHeight: 5\u20198\"+\nMarital Status: Unmarried\n\nFAMILY DETAILS\nFather: Mr. Madhu Sudan Soni (Businessman)\nMother: Mrs. Rajni Soni (Housewife)\nSister: Komal Soni (Married)\nBrother-in-law: Pourush Verma, CA\n\nContact details, kundli and further information are shared privately with interested families. Please reach out through my family.\n\nThank you for watching. I\u2019d be glad to hear your thoughts, and to meet over a good coffee or a kulhad chai."}
+{title:"Biodata & Contact",label:"Not your boring, traditional biodata \ud83d\ude0e",c1:"#1f2d3d",c2:"#5f7f9a",text:"Full Name: Rohit Soni\nDate of Birth: 14 May 1995\nTime of Birth: 00:30 AM\nPlace of Birth: Alsisar, Jhunjhunu, Rajasthan\nGotra: Lawat\nMother\u2019s Gotra: Bhama\nSub-caste: Maidh Kshatriya Swarnkar\n\nQualification: B.Tech in Computer Science and Engineering\nProfession: Software Development Engineer-3 at Jumio\n\nComplexion: Fair\nHeight: 5\u20198\"+\nMarital Status: Unmarried\nEmail: Rsony.721@gmail.com\n\nFAMILY DETAILS\nFather: Mr. Madhu Sudan Soni (Businessman)\nMother: Mrs. Rajni Soni (Housewife)\nSister: Komal Soni (Married)\nBrother-in-law: Pourush Verma, CA\n\nContact details, kundli and further information are shared privately with interested families. Please reach out through my family.\n\nThank you for watching. I\u2019d be glad to hear your thoughts, and to meet over a good coffee or a kulhad chai."}
 ];
 const credits=[
 {small:"END CREDITS · EPISODE 01",title:"Behind the introduction",sub:"A few more things the opening scene didn't have time to say.",blocks:[
@@ -461,10 +465,10 @@ const VI={"play": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=
 (function(){
  const A=$("vAudio"),V=$("viewer");let on=true,resume=false;
  function ui(){$("vMute").innerHTML=on?VI.on:VI.off;$("vMute").setAttribute("aria-label",on?"Music on":"Music off")}
- function start(){on=(typeof soundOn==="undefined")?true:(on&&soundOn!==false)||on;try{resume=!$("bgm").paused}catch(e){resume=false}
-  try{$("bgm").pause()}catch(e){}try{stopEpisodeMusic()}catch(e){}
+ function start(){window.__vOpen=true;on=(typeof soundOn==="undefined")?true:soundOn!==false;resume=on||(typeof soundOn!=="undefined"&&soundOn);
+  try{$("bgm").pause()}catch(e){}try{stopSynthScore()}catch(e){}try{stopEpisodeMusic()}catch(e){}
   A.currentTime=0;ui();if(on){const p=A.play();p&&p.catch&&p.catch(()=>{})}}
- function stop(){A.pause();if(resume&&typeof soundOn!=="undefined"&&soundOn){try{startScore()}catch(e){}}resume=false}
+ function stop(){A.pause();window.__vOpen=false;if(resume&&typeof soundOn!=="undefined"&&soundOn){try{startScore()}catch(e){}}resume=false}
  $("vMute").onclick=()=>{on=!on;ui();if(on){const p=A.play();p&&p.catch&&p.catch(()=>{})}else A.pause()};
  new MutationObserver(()=>{if(V.classList.contains("show")){if(!V._m){V._m=1;start()}}else if(V._m){V._m=0;stop()}}).observe(V,{attributes:true,attributeFilter:["class"]});
 })();
@@ -482,7 +486,7 @@ const VI={"play": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=
 
 
 let score=null;
-function startSynthScore(){
+function startSynthScore(){if(window.__vOpen)return;
  if(score)return;
  // Original racing-style cinematic score synthesized in the browser: pulsing bass, driving drums, rising strings, engine hum.
  try{const ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume&&ctx.resume();
@@ -511,7 +515,7 @@ function startSynthScore(){
  score={ctx,master,timer}}catch(e){}
 }
 function stopSynthScore(){if(!score)return;const{ctx,master,timer}=score;clearInterval(timer);master.gain.setTargetAtTime(.0001,ctx.currentTime,.4);setTimeout(()=>ctx.close(),1500);score=null}
-function startScore(){const a=$("bgm");a.volume=.35;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>startSynthScore())}
+function startScore(){if(window.__vOpen)return;const a=$("bgm");a.volume=.35;const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{if(!window.__vOpen&&!(e&&e.name==="AbortError"))startSynthScore()})}
 function stopScore(){$("bgm").pause();stopSynthScore();stopEpisodeMusic()}
 const EPAUDIO={}; // optional: EPAUDIO[0]="data:audio/mpeg;base64,..." to use a real track for an episode
 const EPMUSIC=[
@@ -535,7 +539,7 @@ function stopEpisodeMusic(){
  if(!epm)return;const{ctx,master,timer}=epm;epm=null;clearInterval(timer);
  try{master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.0001,ctx.currentTime,.2)}catch(e){}
  setTimeout(()=>{try{ctx.close()}catch(e){}},1200)}
-function startEpisodeMusic(i){
+function startEpisodeMusic(i){if(window.__vOpen)return;
  stopEpisodeMusic();
  if(EPAUDIO[i]){const a=new Audio(EPAUDIO[i]);a.loop=true;a.volume=.45;window.epAudio=a;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});return}
  const P=EPMUSIC[i];if(!P)return;
@@ -607,5 +611,13 @@ $("snoozeBtn").addEventListener("click",()=>{
  if(snoozes>=7){snoozes=0;$("alarmMsg").textContent="The alarm is ringing. Try waking Rohit up.";$("snoozeBtn").innerHTML="⏰&nbsp; Wake Rohit up"}
  else{snoozes++;$("alarmMsg").textContent=alarmLines[snoozes-1];if(snoozes===7){$("snoozeBtn").innerHTML="↻&nbsp; Reset alarm";playChime()}}
  $("alarmTime").textContent=alarmClock(snoozes);$("alarmCount").textContent=`Snoozes: ${snoozes} / 7`});
+(function(){
+ const st=$("vStage"),fl=$("vFlash"),V=$("viewer");
+ st.addEventListener("click",e=>{if(e.target.closest(".v-nav,.v-comments,.v-live"))return;const wasPlaying=$("vPlay").querySelector("path").getAttribute("d").indexOf("M5 4h")===0;
+  $("vPlay").click();fl.innerHTML=wasPlaying?VI.pause:VI.play;fl.classList.remove("go");void fl.offsetWidth;fl.classList.add("go")});
+ new MutationObserver(()=>{});
+ setInterval(()=>{if(V.classList.contains("show")){const p=$("vPlay").querySelector("path").getAttribute("d").indexOf("M5 4h")===0;V.classList.toggle("paused",!p)}},200);
+})();
+
 </script>
 </body></html>
