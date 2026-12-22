@@ -179,6 +179,12 @@ main{padding:0 clamp(18px,5vw,72px) 70px}
 .exhibit{height:150px;border-radius:6px;margin-bottom:16px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px 12px;text-align:left;background-size:cover;background-position:60% 45%}.exhibit:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,transparent 65%)}.exhibit span{position:relative;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .exhibit{height:auto!important;aspect-ratio:1.6;background-position:45% 50%!important;background-size:cover}
 @media(max-width:620px){.rs-arrow,.gallery-arrow{top:calc(50% - 8px)!important;bottom:auto!important;width:36px!important;height:36px;border-radius:50%!important;transform:translateY(-50%);background:#000000b8!important;border:1px solid #ffffff55;font-size:1.25rem!important;box-shadow:0 2px 10px #0009;padding:0}.rs-arrow:hover,.gallery-arrow:hover{background:#000000b8!important}.rs-arrow.l,.gallery-arrow.left{left:6px!important}.rs-arrow.r,.gallery-arrow.right{right:6px!important}}
+.vibe{position:relative;overflow:hidden;margin:26px 0 8px;padding:30px 22px 32px;border-radius:12px;background:radial-gradient(circle at 85% 0%,#33221a,#060606 68%);border:1px solid #ffffff12}
+.vibe small{display:block;color:#e50914;font-weight:800;letter-spacing:.14em;font-size:.68rem;margin-bottom:14px}
+.vibe p{margin:0;font-family:"Poppins","Nunito","Segoe UI",system-ui,-apple-system,sans-serif;font-weight:800;font-size:clamp(1.18rem,4.9vw,1.75rem);line-height:1.24;letter-spacing:-.01em;color:#fff1b5;text-shadow:0 0 20px #ffe58a33,0 2px 8px #000;max-width:34ch}
+.vibe-moon{position:absolute;right:14px;top:12px;width:54px;fill:none;stroke:#fff1b555;stroke-width:2;stroke-linecap:round;opacity:.8}
+.vibe.pop p{animation:vibeIn 1.1s ease-out both}
+@keyframes vibeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8C%BB%3C/text%3E%3C/svg%3E">
 </head>
@@ -247,6 +253,7 @@ main{padding:0 clamp(18px,5vw,72px) 70px}
  </div>
  <div class="player-inner">
   <div class="player-kicker" id="playerKicker"></div><h2 id="playerTitle"></h2><div class="player-copy" id="playerCopy"></div>
+  <div class="vibe" id="vibeBox" style="display:none"><svg class="vibe-moon" viewBox="0 0 100 100"><path d="M64 14a36 36 0 1 0 22 54A30 30 0 0 1 64 14z"/></svg><small>WHAT I REALLY WANT</small><p>I have the deepest affection for intellectual conversations. The ability to just sit and talk.<br>About love, about life, about anything, about everything. To sit under the moon with all the time in the world, bound by no obligations, barred by no human limitations. To speak without regret or fear of consequence. To talk for hours and about what's really important in life.</p></div>
   <div class="credits-intro"><small id="creditsSmall"></small><h3 id="creditsTitle"></h3><p id="creditsSub"></p></div>
   <div class="credit-roll" id="creditRoll"></div>
   <div class="bio-frames" id="bioFrames"></div>
@@ -384,7 +391,7 @@ function playChime(delay=0){
  setTimeout(()=>ctx.close(),3500)}catch(e){}
 }
 let introTimer=0;
-function openEpisode(i){const wb=$("watchBox");if(wb){wb.style.display=i===1?"":"none";if(i===1)setTimeout(()=>window.dispatchEvent(new Event("resize")),80)}window.__epOn=true;stopEpisodeMusic();$("bgm").pause();
+function openEpisode(i){{const vb=$("vibeBox");if(vb){vb.style.display=i===6?"":"none";vb.classList.remove("pop");if(i===6)setTimeout(()=>vb.classList.add("pop"),30)}}const wb=$("watchBox");if(wb){wb.style.display=i===1?"":"none";if(i===1)setTimeout(()=>window.dispatchEvent(new Event("resize")),80)}window.__epOn=true;stopEpisodeMusic();$("bgm").pause();
  current=i;playChime(.9);$("rScreen").classList.remove("show");$("player").classList.remove("show");
  const ep=episodes[i];$("playerKicker").textContent=`EPISODE ${String(i+1).padStart(2,"0")} · ${ep.label}`;$("playerTitle").textContent=ep.title;$("playerCopy").textContent=ep.text;renderStage(i);renderCredits(i);
  $("bioFrames").innerHTML=i===episodes.length-1?'<small>THORA HATKE, THORA TRADITIONAL</small><h3>The festive side</h3><p>When the occasion calls, the kurta and the safa come out.</p><div class="bio-wrap"><button class="gallery-arrow left" id="bioLeft" type="button" aria-label="Previous photos">‹</button><div class="bio-grid" id="bioGrid">'+["greenkurta","navybandh","blackbandh","turban","komal"].map(k=>`<div class="bio-tile" style="background-image:url(${PH[k]});background-position:${META[k].pos}"><span>${META[k].cap}</span></div>`).join("")+'</div><button class="gallery-arrow right" id="bioRight" type="button" aria-label="Next photos">›</button></div>':"";
