@@ -722,8 +722,8 @@ $("snoozeBtn").addEventListener("click",()=>{
   if(!window.__lejaMode)return;
   const rs=$("rScreen"),busy=!!(window.__vOpen||$("introScreen").classList.contains("show")||$("player").classList.contains("show")||(rs.classList.contains("show")&&!rs.classList.contains("final")));
   if(busy)freeAt=0;else if(!freeAt)freeAt=Date.now();
-  const want=soundOn&&!busy&&Date.now()-freeAt>700;
-  if(want){fading=false;if(L.paused){L.volume=0;try{L.currentTime=1}catch(e){}const p=L.play();p&&p.catch&&p.catch(()=>{});ramp(V,2200)}else if(!fi&&L.volume<V-.01)ramp(V,800)}
+  const want=soundOn&&!busy&&Date.now()-freeAt>300;
+  if(want){fading=false;if(L.paused){L.volume=0;try{L.currentTime=1}catch(e){}const p=L.play();p&&p.catch&&p.catch(()=>{});ramp(V,1200)}else if(!fi&&L.volume<V-.01)ramp(V,800)}
   else if(!L.paused&&!fading){fading=true;ramp(0,busy?600:900,()=>{L.pause();fading=false})}
  },250);
 })();
@@ -1060,7 +1060,7 @@ const WPAL=[["#ffd166","#c2185b","#e8b32e"],["#c2185b","#2a9d8f","#ffd166"],["#7
    gsap.to(root.querySelectorAll(".st"),{opacity:.15,duration:()=>R(1,2.6),repeat:-1,yoyo:true,ease:"sine.inOut",stagger:{each:.06,from:"random"}});
    gsap.to(root.querySelectorAll(".bl"),{opacity:.3,duration:.45,repeat:-1,yoyo:true,ease:"sine.inOut",stagger:{each:.07}});
    gsap.to(root.querySelectorAll(".l3 svg"),{rotation:.5,transformOrigin:"50% 0",duration:2.4,repeat:-1,yoyo:true,ease:"sine.inOut"});
-   gsap.fromTo(cam,{opacity:0,y:14},{opacity:1,y:0,duration:1.4,ease:"power2.out"});gsap.to(St,{pace:1,duration:3.4,delay:.5,ease:"power2.inOut"});
+   gsap.fromTo(cam,{opacity:0,y:14},{opacity:1,y:0,duration:1.4,ease:"power2.out"});gsap.to(St,{pace:1,duration:1.3,delay:.15,ease:"power2.out"});
    gsap.to(root.querySelectorAll(".fl"),{opacity:.55,duration:.9,repeat:-1,yoyo:true,ease:"sine.inOut",stagger:{each:.17,from:"random"}});
    gsap.to(root.querySelectorAll(".wn"),{opacity:.35,duration:1.6,repeat:-1,yoyo:true,ease:"sine.inOut",stagger:{each:.05,from:"random"}});
    gsap.to(root.querySelector(".bhaze"),{xPercent:-8,duration:9,repeat:-1,yoyo:true,ease:"sine.inOut"});
@@ -1246,12 +1246,23 @@ function loop(t){
   if(parts.length)raf=requestAnimationFrame(loop);else{raf=0;lastT=0;if(layer){layer.remove();layer=null}}
 }
 function kick(){if(!raf){lastT=0;raf=requestAnimationFrame(loop)}}
-function sweep(){
-  if(RM)return;const W=innerWidth,H=innerHeight,n=PHONE()?42:72;
+function sweep(dir){
+  dir=dir||1;if(RM)return;const W=innerWidth,H=innerHeight,n=PHONE()?85:150;
   for(let i=0;i<n;i++){const d=i/n;setTimeout(()=>{if(!fin)return;const y=H*rnd(.25,.9),sp=rnd(.75,1.15)*W*(PHONE()?1.15:.85);
-    add(Math.random()<.86?"pt":"cf",rnd(-40,-12),y,sp,-rnd(.35,.8)*Math.sqrt(H)*28,rnd(2.6,3.4))},d*650)}
+    add(Math.random()<.86?"pt":"cf",dir>0?rnd(-40,-12):W+rnd(12,40),y,sp*dir,-rnd(.35,.8)*Math.sqrt(H)*28,rnd(2.6,3.4))},d*650)}
   kick();
 }
+function bloom(){
+  if(RM)return;const W=innerWidth,H=innerHeight,n=PHONE()?120:200;
+  [[.02,-1,.38],[.98,1,.38],[.5,0,.24]].forEach(([cx,side,share])=>{const m=Math.round(n*share);
+    for(let i=0;i<m;i++){const sp=rnd(.85,1.4)*Math.sqrt(H)*(side?44:36),ang=side===0?rnd(-118,-62):(side<0?rnd(-80,-42):rnd(-138,-100)),a=ang*Math.PI/180;
+      setTimeout(()=>add(Math.random()<.85?"pt":"cf",W*cx+rnd(-14,14),side?H+10:H*.9,Math.cos(a)*sp,Math.sin(a)*sp,rnd(3,4.2)),rnd(0,260))}});
+}
+function shower(){
+  if(RM)return;const W=innerWidth,n=PHONE()?75:130;
+  for(let i=0;i<n;i++)setTimeout(()=>add(Math.random()<.9?"pt":"cf",rnd(-.02,1.02)*W,rnd(-60,-14),rnd(-30,30),rnd(40,160),rnd(3.6,5)),rnd(0,1400));
+}
+
 function clearBurst(){cancelAnimationFrame(raf);raf=0;parts=[];if(layer){layer.remove();layer=null}}
 
 /* ---------- rolling end credits ---------- */
@@ -1259,9 +1270,9 @@ const RC=document.getElementById("rCredits");let track=null,rollTw=null;
 if(RC){track=document.createElement("div");track.className="rc-track";while(RC.firstChild)track.appendChild(RC.firstChild);RC.appendChild(track)}
 function armRoll(){if(RM||!g||!track)return;RS.classList.add("rolling");g.killTweensOf(track);g.set(track,{y:RC.clientHeight||200})}
 function startRoll(){if(RM||!g||!track||rollTw)return;const h=RC.clientHeight||200,end=h*.8-track.scrollHeight,from=h;
-  rollTw=g.fromTo(track,{y:from},{y:Math.min(0,end),duration:Math.max(7,(from-end)/42),ease:"none",onComplete:settle})}
+  rollTw=g.fromTo(track,{y:from},{y:Math.min(0,end),duration:Math.max(5,(from-end)/60),ease:"none",onComplete:settle})}
 /* after the roll, every credit stays on screen together */
-function settle(){if(!fin||!g)return;g.to(RC,{opacity:0,duration:.45,ease:"power1.in",onComplete:()=>{if(!fin)return;RS.classList.remove("rolling");g.set(track,{clearProps:"transform"});g.fromTo(RC,{opacity:0,y:10},{opacity:1,y:0,duration:.8,ease:"power2.out",clearProps:"transform"})}})}
+function settle(){if(!fin||!g||settled)return;settled=true;if(rollTw){rollTw.kill();rollTw=null}g.to(RC,{opacity:0,duration:.45,ease:"power1.in",onComplete:()=>{if(!fin)return;RS.classList.remove("rolling");g.set(track,{clearProps:"transform"});g.fromTo(RC,{opacity:0,y:10},{opacity:1,y:0,duration:.8,ease:"power2.out",clearProps:"transform"})}})}
 function resetRoll(){if(rollTw){rollTw.kill();rollTw=null}if(g&&track){g.killTweensOf(RC);g.set(track,{clearProps:"transform"});g.set(RC,{clearProps:"opacity,transform"})}RS.classList.remove("rolling")}
 
 /* ---------- star sky ---------- */
@@ -1293,25 +1304,26 @@ function lanternsOn(){
 function lanternsOff(){if(!lanLayer)return;g.killTweensOf(lanLayer.children);lanLayer.remove();lanLayer=null}
 
 /* ---------- the final screen conductor ---------- */
-let fin=false,shownAt=0,burstDone=false,rollAt=0,lastCt=0,hitPtr=-1,lastWave=0,lastSweep=0,lastBeat=0,cRaf=0;
+let flowerStep=0,settled=false,fin=false,shownAt=0,burstDone=false,rollAt=0,lastCt=0,hitPtr=-1,lastWave=0,lastSweep=0,lastBeat=0,cRaf=0;
 const wave=n=>{window.__rocketWave&&window.__rocketWave(n)};
-function onFinal(){fin=true;shownAt=performance.now();burstDone=false;rollAt=0;lastCt=0;hitPtr=-1;lastWave=0;lastSweep=0;syncOn=true;armRoll();skyOn();lanternsOn();
+function nextFlowers(){const k=flowerStep++%3;if(k===0)sweep(1);else if(k===1)sweep(-1);else shower()}
+function onFinal(){flowerStep=0;settled=false;fin=true;shownAt=performance.now();burstDone=false;rollAt=0;lastCt=0;hitPtr=-1;lastWave=0;lastSweep=0;syncOn=true;armRoll();skyOn();lanternsOn();
   if(RM){return}cRaf=requestAnimationFrame(conduct)}
 function offFinal(){fin=false;syncOn=false;window.__bzWaves=false;cancelAnimationFrame(cRaf);cRaf=0;resetRoll();clearBurst();lanternsOff();skyOff()}
 function conduct(){
   if(!fin)return;cRaf=requestAnimationFrame(conduct);const now=performance.now()/1000,since=performance.now()-shownAt;
   const sy=window.__bzSync();window.__bzWaves=!!sy;
   if(sy){const ct=sy.ct;if(ct<lastCt-1)hitPtr=lastHit(ct,false);lastCt=ct;
-    if(!burstDone&&ct>=FIRST_BIG&&ct<FIRST_BIG+1.5){burstDone=true;sweep();lastSweep=now;rollAt=performance.now()+1700;lastWave=now;wave(PHONE()?3:5)}
-    const bt=Math.floor(sy.beats);if(burstDone&&bt!==lastBeat&&now-lastSweep>=5){lastSweep=now;sweep()}lastBeat=bt;
+    const bt=Math.floor(sy.beats);if(burstDone&&bt!==lastBeat&&now-lastSweep>=5){lastSweep=now;nextFlowers()}lastBeat=bt;
     const a=lastHit(ct,false);
     if(a>hitPtr){for(let j=hitPtr+1;j<=a;j++){if(!HB[j])continue;
       if(burstDone&&now-lastWave>1.2){lastWave=now;wave(PHONE()?2:3)}}
       hitPtr=a}
     if(burstDone&&now-lastWave>2.4){lastWave=now;wave(PHONE()?3:5)}}
-  else if(burstDone&&now-lastSweep>=5){lastSweep=now;sweep()}
-  if(!burstDone&&since>(sy?4800:4200)){burstDone=true;sweep();lastSweep=now;rollAt=performance.now()+1700}
+  else if(burstDone&&now-lastSweep>=5){lastSweep=now;nextFlowers()}
+  if(!burstDone&&since>700){burstDone=true;bloom();setTimeout(()=>{if(fin)shower()},250);lastSweep=now;rollAt=performance.now()+1900;lastWave=now;wave(PHONE()?4:6)}
   if(rollAt&&performance.now()>=rollAt){rollAt=0;startRoll()}
+  if(!settled&&since>13000)settle();
 }
 if(RS)new MutationObserver(()=>{const on=RS.classList.contains("show")&&RS.classList.contains("final");if(on&&!fin)onFinal();else if(!on&&fin)offFinal()}).observe(RS,{attributes:true,attributeFilter:["class"]});
 })();
