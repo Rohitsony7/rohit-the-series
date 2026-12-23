@@ -1098,6 +1098,9 @@ const WPAL=[["#ffd166","#c2185b","#e8b32e"],["#c2185b","#2a9d8f","#ffd166"],["#7
 .r-screen.final.rolling .rc-track{will-change:transform}
 .r-screen.final>.bz-fx{position:absolute!important;z-index:0!important}
 .r-screen.final>.bz-sky{position:absolute!important;inset:0;z-index:0!important;pointer-events:none}
+.bz-moon{position:absolute;right:8%;top:7%;width:clamp(34px,5vw,62px);aspect-ratio:1;filter:drop-shadow(0 0 10px rgba(255,236,170,.55)) drop-shadow(0 0 26px rgba(255,220,140,.25));will-change:transform}
+.bz-moon svg{display:block;width:100%;height:100%}
+.r-screen.final .baraat .bmoon{display:none}
 .bz-sky i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 4px 1px rgba(255,255,255,.55)}
 .r-screen.final>.bz-lan{inset:0;pointer-events:none;overflow:hidden}
 .bz-lan i{position:absolute;top:0;width:calc(14px*var(--s,1));height:calc(19px*var(--s,1));border-radius:42% 42% 30% 30%/50% 50% 34% 34%;background:radial-gradient(55% 45% at 50% 72%,#fff6d0 0%,#ffcf6b 28%,#f08a24 62%,#a8401a 100%);box-shadow:0 0 calc(18px*var(--s,1)) calc(4px*var(--s,1)) rgba(255,170,70,calc(.45*var(--f,.7)));will-change:transform,opacity}
@@ -1290,7 +1293,11 @@ function skyOn(){
   const x=c.getContext("2d");x.scale(dpr,dpr);const n=Math.round(W*H/(PHONE()?2600:3400));
   for(let i=0;i<n;i++){const yy=Math.pow(Math.random(),1.5)*H*.78,xx=Math.random()*W,r=Math.random()<.92?rnd(.35,.9):rnd(1,1.5),a=rnd(.25,.85)*(1-yy/H*.6);
     x.fillStyle=`rgba(${Math.random()<.2?"255,232,200":Math.random()<.2?"200,220,255":"255,255,255"},${a.toFixed(2)})`;x.beginPath();x.arc(xx,yy,r,0,7);x.fill()}
-  sky.appendChild(c);RS.insertBefore(sky,RS.firstChild);
+  sky.appendChild(c);
+  const moon=document.createElement("div");moon.className="bz-moon";
+  moon.innerHTML='<svg viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="bzMoonG" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#f3dc9a"/></radialGradient></defs><path d="M38 6a24 24 0 1 0 14 40A20 20 0 0 1 38 6z" fill="url(#bzMoonG)"/></svg>';
+  sky.appendChild(moon);RS.insertBefore(sky,RS.firstChild);
+  if(!RM&&g)g.to(moon,{y:-5,rotation:-3,duration:7,repeat:-1,yoyo:true,ease:"sine.inOut"});
   if(RM||!g)return;
   for(let i=0;i<(PHONE()?14:24);i++){const e=document.createElement("i");e.style.left=rnd(2,98).toFixed(1)+"%";e.style.top=(Math.pow(Math.random(),1.4)*70).toFixed(1)+"%";const s=rnd(1.4,2.6);e.style.width=e.style.height=s.toFixed(1)+"px";sky.appendChild(e);
     g.fromTo(e,{opacity:rnd(.15,.4)},{opacity:rnd(.8,1),duration:rnd(.9,2.4),repeat:-1,yoyo:true,ease:"sine.inOut",delay:rnd(0,2)})}
