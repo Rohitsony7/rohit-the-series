@@ -1122,6 +1122,14 @@ const WPAL=[["#ffd166","#c2185b","#e8b32e"],["#c2185b","#2a9d8f","#ffd166"],["#7
 .r-screen.final>.bz-lan{inset:0;pointer-events:none;overflow:hidden}
 .bz-lan i{position:absolute;top:0;width:calc(14px*var(--s,1));height:calc(19px*var(--s,1));border-radius:42% 42% 30% 30%/50% 50% 34% 34%;background:radial-gradient(55% 45% at 50% 72%,#fff6d0 0%,#ffcf6b 28%,#f08a24 62%,#a8401a 100%);box-shadow:0 0 calc(18px*var(--s,1)) calc(4px*var(--s,1)) rgba(255,170,70,calc(.45*var(--f,.7)));will-change:transform,opacity}
 .bz-lan i:after{content:"";position:absolute;left:50%;bottom:-2px;width:40%;height:3px;margin-left:-20%;border-radius:2px;background:#5a2a10}
+.snd-hint{position:absolute;z-index:6;top:76px;right:clamp(20px,5vw,72px);display:flex;align-items:center;gap:9px;padding:8px 13px 8px 11px;border-radius:999px;background:#0b0b0bcc;border:1px solid #ffffff2a;color:#e8e8e8;font-size:.76rem;letter-spacing:.06em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.snd-hint.on{opacity:1;transform:none}
+.snd-hint .eq{display:flex;align-items:flex-end;gap:2px;height:12px}
+.snd-hint .eq i{display:block;width:2px;height:100%;border-radius:1px;background:var(--red);transform-origin:50% 100%;animation:eqb 1.1s ease-in-out infinite}
+.snd-hint .eq i:nth-child(2){animation-delay:-.35s}.snd-hint .eq i:nth-child(3){animation-delay:-.7s}
+@keyframes eqb{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media(max-width:620px){.snd-hint{top:64px;right:20px;font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){.snd-hint .eq i{animation:none;transform:scaleY(.7)}}
 .bz-burst{position:fixed;inset:0;width:100%;height:100%;z-index:150;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.kbh>.kb{animation:none!important;transform:none}.rv,.rv.rvt{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
 </style>
@@ -1132,6 +1140,19 @@ const RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").ma
 const PHONE=()=>innerWidth<620;
 const g=window.gsap;
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- "Tap for sound" hint on the home page ---------- */
+(function(){
+  const bgm=document.getElementById("bgm");if(!bgm)return;
+  const h=document.createElement("div");h.className="snd-hint";h.setAttribute("aria-hidden","true");
+  h.innerHTML='<span class="eq"><i></i><i></i><i></i></span><span>Tap anywhere for sound</span>';
+  document.body.appendChild(h);
+  let gone=false;const hide=()=>{if(gone)return;gone=true;h.classList.remove("on");setTimeout(()=>h.remove(),700)};
+  setTimeout(()=>{if(!gone&&bgm.paused&&(typeof soundOn==="undefined"||soundOn))h.classList.add("on")},1200);
+  bgm.addEventListener("playing",hide,{once:true});
+  document.addEventListener("pointerdown",hide,{once:true});
+  document.addEventListener("keydown",hide,{once:true});
+})();
 
 /* ---------- slow film drift on photos (only while on screen) ---------- */
 const kbIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("kb-on",e.isIntersecting)),{rootMargin:"60px"}):null;
