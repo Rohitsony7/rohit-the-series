@@ -1211,7 +1211,7 @@ function prepEpisode(){
   const wb=document.getElementById("watchBox");if(wb&&wb.style.display!=="none")rv(wb,0);
   rv(player.querySelector(".player-controls"),0);
 }
-if(typeof openEpisode==="function"){const _open=openEpisode;openEpisode=function(i){_open(i);try{prepEpisode()}catch(e){}}}
+if(typeof openEpisode==="function"){const _open=openEpisode;openEpisode=function(i){try{window.__bzFadeBurst&&window.__bzFadeBurst()}catch(e){}_open(i);try{prepEpisode()}catch(e){}}}
 
 /* ---------- photo viewer: glide between photos, captions fade in, slow push-in ---------- */
 let kbTw=null;
@@ -1332,7 +1332,16 @@ function shower(){
   for(let i=0;i<n;i++)setTimeout(()=>add(Math.random()<.9?"pt":"cf",rnd(-.02,1.02)*W,rnd(-60,-14),rnd(-30,30),rnd(40,160),rnd(3.6,5)),rnd(0,1400));
 }
 
-function clearBurst(){cancelAnimationFrame(raf);raf=0;lastT=0;parts=[];if(layer){removeEventListener("resize",sizeB);layer.remove();layer=null;cx2=null}}
+/* leaving the ending: the shower carries over the main page and thins out over ~4 s */
+let glowTimers=[];
+function afterglow(){
+  if(RM)return;const W=innerWidth,steps=18;
+  for(let i=0;i<steps;i++){const n=Math.round((PHONE()?6:10)*Math.pow(1-i/steps,1.6));
+    glowTimers.push(setTimeout(()=>{for(let k=0;k<n;k++)add(Math.random()<.9?"pt":"cf",rnd(-.02,1.02)*W,rnd(-40,-10),rnd(-25,25),rnd(60,150),rnd(3,3.8))},i*180))}
+}
+function fadeBurst(){glowTimers.forEach(clearTimeout);glowTimers=[];if(!layer)return;const l=layer;cancelAnimationFrame(raf);raf=0;lastT=0;parts=[];removeEventListener("resize",sizeB);layer=null;cx2=null;l.style.transition="opacity .35s ease";l.style.opacity="0";setTimeout(()=>l.remove(),380)}
+window.__bzFadeBurst=fadeBurst;
+function clearBurst(){glowTimers.forEach(clearTimeout);glowTimers=[];cancelAnimationFrame(raf);raf=0;lastT=0;parts=[];if(layer){removeEventListener("resize",sizeB);layer.remove();layer=null;cx2=null}}
 
 /* ---------- rolling end credits ---------- */
 const RC=document.getElementById("rCredits");let track=null,rollTw=null;
@@ -1382,7 +1391,9 @@ const wave=n=>{window.__rocketWave&&window.__rocketWave(n)};
 function nextFlowers(){(flowerStep++%2===0)?popper():shower()}
 function onFinal(){flowerStep=0;settled=false;fin=true;shownAt=performance.now();burstDone=false;rollAt=0;lastCt=0;hitPtr=-1;lastWave=0;lastSweep=0;syncOn=true;armRoll();skyOn();lanternsOn();
   if(RM){return}cRaf=requestAnimationFrame(conduct)}
-function offFinal(){window.__bzCalm=false;RS.classList.remove("bz-calm");fin=false;syncOn=false;window.__bzWaves=false;cancelAnimationFrame(cRaf);cRaf=0;resetRoll();clearBurst();lanternsOff();skyOff()}
+function offFinal(){window.__bzCalm=false;RS.classList.remove("bz-calm");fin=false;syncOn=false;window.__bzWaves=false;cancelAnimationFrame(cRaf);cRaf=0;resetRoll();lanternsOff();skyOff();
+  const opening=["introScreen","player"].some(id=>{const e=document.getElementById(id);return e&&e.classList.contains("show")});
+  if(opening)fadeBurst();else afterglow()}
 function conduct(){
   if(!fin)return;cRaf=requestAnimationFrame(conduct);const now=performance.now()/1000,since=performance.now()-shownAt;
   const sy=window.__bzSync();window.__bzWaves=!!sy;
